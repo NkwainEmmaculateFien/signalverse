@@ -1,0 +1,569 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SIGNALVERSE | Where Signals Come Alive</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Fredoka:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<header class="topbar">
+    <a class="brand" href="#" onclick="showScreen('home')">
+        <span class="brand-icon">✳</span>
+        SIGNALVERSE<span class="brand-dot">.</span>
+    </a>
+
+    <nav>
+        <button onclick="showScreen('home')">Home</button>
+        <button onclick="showScreen('journeys')">Explore</button>
+        <button onclick="showScreen('challenge')">Final challenge</button>
+    </nav>
+</header>
+
+<main>
+
+<!-- HOME -->
+
+<section id="home" class="screen active">
+    <div class="home-content">
+        <div class="eyebrow"><span class="live-dot"></span> A LITTLE SCIENCE, A LOT OF DISCOVERY</div>
+
+        <h1>Welcome to the<br><span class="gradient-text">SIGNALVERSE!</span></h1>
+
+        <p class="home-description">
+            Ever wondered how your phone sends a message, how a bulb lights up,
+            or how your brain tells your hand to move?
+            There's a whole world of signals behind it.
+        </p>
+
+        <button class="primary-btn" onclick="showScreen('journeys')">
+            Let's explore! →
+        </button>
+
+        <div class="home-note">No lab coat required. Just curiosity. ✨</div>
+    </div>
+
+    <div class="hero-art">
+        <div class="orbit orbit-one"></div>
+        <div class="orbit orbit-two"></div>
+        <div class="hero-circle">
+            <div class="hero-phone">📱</div>
+            <div class="hero-wave">〰</div>
+            <div class="hero-bolt">⚡</div>
+            <div class="hero-brain">🧠</div>
+            <div class="hero-star">✦</div>
+        </div>
+        <div class="floating-note note-one">Hello, world! 👋</div>
+        <div class="floating-note note-two">Signal received!</div>
+    </div>
+
+    <div class="home-bottom">
+        <span>01 — RADIO WAVES</span>
+        <span>02 — ELECTRICITY</span>
+        <span>03 — YOUR NERVOUS SYSTEM</span>
+    </div>
+</section>
+
+
+<!-- JOURNEYS -->
+
+<section id="journeys" class="screen">
+    <div class="section-heading">
+        <div class="eyebrow">CHOOSE YOUR ADVENTURE</div>
+        <h1>Three worlds.<br><span class="gradient-text">One big idea.</span></h1>
+        <p>Signals are everywhere. Which world do you want to explore first?</p>
+    </div>
+
+    <div class="journey-grid">
+
+        <article class="journey-card radio-card">
+            <div class="card-number">01</div>
+            <div class="card-art">📡</div>
+            <span class="topic-tag radio-tag">RADIO SIGNALS</span>
+            <h2>Across the airwaves</h2>
+            <p>Discover how your phone sends messages without a physical wire.</p>
+            <button class="card-button" onclick="showScreen('radio')">
+                Explore radio signals →
+            </button>
+        </article>
+
+        <article class="journey-card electric-card">
+            <div class="card-number">02</div>
+            <div class="card-art">💡</div>
+            <span class="topic-tag electric-tag">ELECTRICAL SIGNALS</span>
+            <h2>Let there be light!</h2>
+            <p>Build a circuit and discover what electricity needs to flow.</p>
+            <button class="card-button" onclick="showScreen('electric')">
+                Build a circuit →
+            </button>
+        </article>
+
+        <article class="journey-card biology-card">
+            <div class="card-number">03</div>
+            <div class="card-art">🧠</div>
+            <span class="topic-tag biology-tag">BIOLOGICAL SIGNALS</span>
+            <h2>Inside your brain</h2>
+            <p>Explore how neurons transmit information around your body.</p>
+            <button class="card-button" onclick="showScreen('biology')">
+                Meet the neurons →
+            </button>
+        </article>
+
+    </div>
+</section>
+
+
+<!-- RADIO INTRO -->
+
+<section id="radio" class="screen">
+    <div class="journey-header">
+        <button class="back-btn" onclick="showScreen('journeys')">← All journeys</button>
+        <span class="topic-tag radio-tag">01 · RADIO SIGNALS</span>
+    </div>
+
+    <div class="section-heading compact-heading">
+        <div class="eyebrow">YOUR PHONE HAS A SECRET</div>
+        <h1>How does a message<br><span class="gradient-text">travel through the air?</span></h1>
+        <p>Let's send a message and follow its journey!</p>
+    </div>
+
+    <div class="radio-compose">
+        <div class="compose-illustration">📱</div>
+
+        <div class="compose-content">
+            <label for="messageInput">Write a message to Jamie</label>
+
+            <textarea id="messageInput" maxlength="100"
+                placeholder="Hey Jamie! Guess what I just discovered..."></textarea>
+
+            <div class="compose-bottom">
+                <span><span id="messageCount">0</span>/100 characters</span>
+                <button class="primary-btn" onclick="startRadioJourney()">
+                    Send message →
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <div class="science-note">
+        <strong>THE SCIENCE</strong>
+        <p>Your phone converts information into digital data and communicates with nearby cell towers using radio waves.</p>
+    </div>
+</section>
+
+
+<!-- RADIO JOURNEY -->
+
+<section id="radioJourney" class="screen">
+    <div class="journey-header">
+        <button class="back-btn" onclick="showScreen('radio')">← Back</button>
+        <span class="topic-tag radio-tag">YOUR MESSAGE'S JOURNEY</span>
+    </div>
+
+    <div class="section-heading compact-heading">
+        <div class="eyebrow">FOLLOW THE SIGNAL</div>
+        <h1>Where is your message <span class="gradient-text">going?</span></h1>
+    </div>
+
+    <div class="progress-track">
+        <div id="radioProgress"></div>
+    </div>
+
+    <div class="radio-route">
+        <div class="route-stop active-stop" id="stop0">
+            <span>📱</span>
+            <small>Your phone</small>
+        </div>
+        <div class="route-line"></div>
+        <div class="route-stop" id="stop1">
+            <span>📡</span>
+            <small>Cell tower</small>
+        </div>
+        <div class="route-line"></div>
+        <div class="route-stop" id="stop2">
+            <span>🌐</span>
+            <small>Network</small>
+        </div>
+        <div class="route-line"></div>
+        <div class="route-stop" id="stop3">
+            <span>📲</span>
+            <small>Jamie's phone</small>
+        </div>
+    </div>
+
+    <div class="stage-card">
+        <div class="stage-number" id="stageNumber">01 / 04</div>
+        <h2 id="radioStageTitle">Your phone creates a signal</h2>
+        <p id="radioStageDescription"></p>
+
+        <div class="message-preview">
+            <span>YOUR MESSAGE</span>
+            <p id="deliveredMessage"></p>
+        </div>
+
+        <button class="primary-btn" id="radioNextButton" onclick="nextRadioStage()">
+            Next stage →
+        </button>
+    </div>
+</section>
+
+
+<!-- SIGNAL LAB -->
+
+<section id="signalLab" class="screen">
+    <div class="journey-header">
+        <button class="back-btn" onclick="showScreen('radioJourney')">← Back</button>
+        <span class="topic-tag radio-tag">RADIO SIGNAL LAB</span>
+    </div>
+
+    <div class="section-heading compact-heading">
+        <div class="eyebrow">TIME TO EXPERIMENT</div>
+        <h1>Can you get the <span class="gradient-text">signal through?</span></h1>
+        <p>Change the conditions and see what happens to your connection.</p>
+    </div>
+
+    <div class="lab-layout">
+        <div class="signal-scene">
+            <div class="scene-label">SIGNAL SIMULATION</div>
+
+            <div class="scene-sky">
+                <div class="scene-phone">
+                    <span>📱</span>
+                    <small>YOU</small>
+                </div>
+
+                <div id="signalWaves" class="signal-waves">)))</div>
+
+                <div id="signalObstacle" class="signal-obstacle">🏢</div>
+
+                <div class="scene-tower">
+                    <span>📡</span>
+                    <small>JAMIE</small>
+                </div>
+
+                <div id="travellingPacket">●</div>
+            </div>
+
+            <div class="scene-ground">
+                <span>YOUR PHONE</span>
+                <span id="distanceValue">50 m</span>
+                <span>RECEIVER</span>
+            </div>
+
+            <div class="lab-controls">
+                <label for="distanceSlider">Distance between phones</label>
+
+                <input type="range" id="distanceSlider" min="5" max="100" value="50">
+
+                <div class="range-labels">
+                    <span>Closer</span>
+                    <span>Farther away</span>
+                </div>
+
+                <button class="secondary-btn obstacle-btn" id="obstacleToggle" onclick="toggleObstacle()">
+                    🏢 Add obstacle
+                </button>
+            </div>
+        </div>
+
+        <div class="signal-results">
+            <div class="result-card">
+                <span class="result-label">SIMULATED SIGNAL STRENGTH</span>
+
+                <div class="meter-number">
+                    <span id="signalPercentage">64</span><small>%</small>
+                </div>
+
+                <div class="meter-track">
+                    <div id="signalMeterFill"></div>
+                </div>
+
+                <h3 id="signalResult">Looking good!</h3>
+                <p id="signalExplanation">Your signal is travelling well.</p>
+            </div>
+
+            <div class="receiver-card">
+                <div class="receiver-icon">📲</div>
+                <div>
+                    <strong id="receiverStatus">Waiting for message</strong>
+                    <p>Jamie's phone</p>
+                </div>
+            </div>
+
+            <button class="primary-btn full-btn" id="sendTestButton" onclick="sendTestSignal()">
+                Send test message →
+            </button>
+
+            <div id="testFeedback" class="test-feedback">
+                Try changing the distance or adding an obstacle.
+            </div>
+
+            <div id="experimentHistory" class="experiment-history">
+                <h3>🧪 Your experiment history</h3>
+                <p>Send a test message to record your first experiment.</p>
+                <div id="experimentList"></div>
+                <button class="secondary-btn" onclick="clearExperiments()">Clear history</button>
+            </div>
+        </div>
+    </div>
+
+    <div class="challenge-card">
+        <div class="challenge-icon">🎯</div>
+        <div>
+            <span class="eyebrow">MINI MISSION</span>
+            <h3>Help Jamie receive your message!</h3>
+            <p>Get the simulated signal strength to at least 70%, then send a test message.</p>
+            <span id="missionStatus" class="mission-status">Mission not completed yet</span>
+        </div>
+    </div>
+
+    <div class="science-note">
+        <strong>SCIENCE NOTE</strong>
+        <p>This is a simplified teaching simulation. Real mobile networks are affected by distance, buildings, terrain, frequency and network design. Radio waves can also travel through some obstacles.</p>
+    </div>
+
+    <button class="primary-btn next-journey-btn" onclick="showScreen('journeys')">
+        Explore another world →
+    </button>
+</section>
+
+
+<!-- ELECTRICITY -->
+
+<section id="electric" class="screen">
+    <div class="journey-header">
+        <button class="back-btn" onclick="showScreen('journeys')">← All journeys</button>
+        <span class="topic-tag electric-tag">02 · ELECTRICAL SIGNALS</span>
+    </div>
+
+    <div class="section-heading compact-heading">
+        <div class="eyebrow">LET'S BUILD A CIRCUIT</div>
+        <h1>Make the bulb <span class="electric-text">glow!</span></h1>
+        <p>Electricity needs a complete path to flow. Can you make one?</p>
+    </div>
+
+    <div class="electric-layout">
+        <div class="circuit-card">
+            <div class="scene-label">YOUR CIRCUIT</div>
+
+            <svg viewBox="0 0 500 300" class="circuit-svg">
+                <path class="wire" d="M100 90 H200 M300 90 H400 V220 H100 V90"/>
+
+                <g>
+                    <line x1="100" y1="175" x2="100" y2="220" stroke="#555" stroke-width="5"/>
+                    <line x1="85" y1="175" x2="115" y2="175" stroke="#555" stroke-width="5"/>
+                    <line x1="90" y1="165" x2="110" y2="165" stroke="#555" stroke-width="2"/>
+                </g>
+
+                <circle id="bulbGlow" cx="250" cy="90" r="39" class="bulb-glow"/>
+                <circle cx="250" cy="90" r="24" class="bulb-glass"/>
+
+                <path d="M239 116 L239 130 H261 V116" class="bulb-base"/>
+
+                <g id="switchArm">
+                    <line x1="200" y1="90" x2="220" y2="65" class="switch-arm"/>
+                </g>
+
+                <circle cx="200" cy="90" r="6" class="switch-dot"/>
+                <circle cx="300" cy="90" r="6" class="switch-dot"/>
+
+                <text x="100" y="250" text-anchor="middle">BATTERY</text>
+                <text x="250" y="155" text-anchor="middle">BULB</text>
+                <text x="250" y="45" text-anchor="middle">SWITCH</text>
+            </svg>
+
+            <div class="circuit-status" id="circuitTitle">The circuit is open</div>
+
+            <p id="circuitDescription">
+                The path is broken. Electricity cannot flow around the circuit.
+            </p>
+
+            <button class="primary-btn" id="circuitToggle" onclick="toggleCircuit()">
+                Close the switch →
+            </button>
+
+            <button class="secondary-btn" onclick="resetCircuit()">
+                Reset circuit
+            </button>
+        </div>
+
+        <div class="discovery-card">
+            <div class="discovery-emoji">🔎</div>
+            <h2>What's happening?</h2>
+            <p>A circuit is a complete conducting path through which electric current can flow.</p>
+
+            <div class="fact-box">
+                <strong>Remember this!</strong>
+                <p>An open circuit has a break in its path. A closed circuit has a complete path.</p>
+            </div>
+
+            <div class="discovery-tip">
+                Try opening and closing the switch. Watch the bulb!
+            </div>
+        </div>
+    </div>
+</section>
+
+
+<!-- BIOLOGY -->
+
+<section id="biology" class="screen">
+    <div class="journey-header">
+        <button class="back-btn" onclick="showScreen('journeys')">← All journeys</button>
+        <span class="topic-tag biology-tag">03 · BIOLOGICAL SIGNALS</span>
+    </div>
+
+    <div class="section-heading compact-heading">
+        <div class="eyebrow">INSIDE YOUR BODY</div>
+        <h1>Your brain is <span class="biology-text">messaging!</span></h1>
+        <p>Neurons are specialised cells that transmit information through the nervous system.</p>
+    </div>
+
+    <div class="neuron-card">
+        <div class="scene-label">EXPLORE A NEURON</div>
+
+        <svg viewBox="0 0 600 330" class="neuron-svg">
+            <g class="neuron-structure">
+                <path class="dendrite" d="M170 155 L100 110 L70 70 M100 110 L55 120 M170 155 L105 190 L65 230 M105 190 L80 270 M170 155 L135 95 L125 55"/>
+                <path class="dendrite" d="M200 155 L190 75 L165 40 M190 75 L220 45 M200 155 L190 235 L155 280 M190 235 L225 280"/>
+
+                <circle class="cell-body" cx="235" cy="155" r="53"/>
+                <circle class="cell-nucleus" cx="235" cy="155" r="18"/>
+
+                <path class="axon" d="M288 155 H500"/>
+
+                <path class="axon-cover" d="M315 155 H350 M370 155 H405 M425 155 H460 M480 155 H500"/>
+
+                <path class="terminal" d="M500 155 L535 110 M500 155 L545 155 M500 155 L535 200"/>
+
+                <circle class="terminal-dot" cx="538" cy="106" r="8"/>
+                <circle class="terminal-dot" cx="548" cy="155" r="8"/>
+                <circle class="terminal-dot" cx="538" cy="204" r="8"/>
+            </g>
+
+            <circle id="nerveSignal" cx="290" cy="155" r="11" class="nerve-signal"/>
+        </svg>
+
+        <div class="neuron-labels">
+            <button onclick="explainNeuronPart('dendrites')">Dendrites</button>
+            <button onclick="explainNeuronPart('body')">Cell body</button>
+            <button onclick="explainNeuronPart('axon')">Axon</button>
+            <button onclick="explainNeuronPart('terminals')">Axon terminals</button>
+        </div>
+
+        <div id="neuronExplanation" class="neuron-explanation">
+            Select a part of the neuron to discover what it does.
+        </div>
+
+        <button class="primary-btn" onclick="triggerNerveSignal()">
+            ⚡ Send a nerve impulse
+        </button>
+
+        <button class="secondary-btn" onclick="resetNeuron()">
+            Reset animation
+        </button>
+    </div>
+
+    <div class="science-note">
+        <strong>SCIENCE NOTE</strong>
+        <p>A nerve impulse is an electrical signal that travels along a neuron's membrane. Communication between neurons often involves chemical neurotransmitters at synapses.</p>
+    </div>
+</section>
+
+
+<!-- FINAL CHALLENGE -->
+
+<section id="challenge" class="screen">
+    <div class="section-heading">
+        <div class="eyebrow">TIME TO TEST YOUR DISCOVERIES</div>
+        <h1>The <span class="gradient-text">Signal Challenge!</span></h1>
+        <p>Five questions. Everything you've explored. Let's see what you've learned!</p>
+    </div>
+
+    <div class="quiz-container">
+
+        <div class="quiz-score">
+            <span>YOUR SCORE</span>
+            <strong><span id="quizScore">0</span>/5</strong>
+        </div>
+
+        <div class="question" data-question="1">
+            <span class="question-number">QUESTION 01</span>
+            <h3>What do mobile phones use to communicate with cell towers?</h3>
+
+            <button onclick="checkAnswer(1, 'a', 'b')">A. Sound waves</button>
+            <button onclick="checkAnswer(1, 'b', 'b')">B. Radio waves</button>
+            <button onclick="checkAnswer(1, 'c', 'b')">C. Water waves</button>
+
+            <p class="answer-feedback"></p>
+        </div>
+
+        <div class="question" data-question="2">
+            <span class="question-number">QUESTION 02</span>
+            <h3>What happens when a circuit is open?</h3>
+
+            <button onclick="checkAnswer(2, 'a', 'c')">A. The bulb becomes brighter</button>
+            <button onclick="checkAnswer(2, 'b', 'c')">B. The current increases</button>
+            <button onclick="checkAnswer(2, 'c', 'c')">C. The path is broken</button>
+
+            <p class="answer-feedback"></p>
+        </div>
+
+        <div class="question" data-question="3">
+            <span class="question-number">QUESTION 03</span>
+            <h3>Which part of a neuron carries impulses away from the cell body?</h3>
+
+            <button onclick="checkAnswer(3, 'a', 'a')">A. Axon</button>
+            <button onclick="checkAnswer(3, 'b', 'b')">B. Dendrites</button>
+            <button onclick="checkAnswer(3, 'c', 'c')">C. Nucleus</button>
+
+            <p class="answer-feedback"></p>
+        </div>
+
+        <div class="question" data-question="4">
+            <span class="question-number">QUESTION 04</span>
+            <h3>What can affect radio signal strength?</h3>
+
+            <button onclick="checkAnswer(4, 'a', 'c')">A. Distance</button>
+            <button onclick="checkAnswer(4, 'b', 'c')">B. Obstacles</button>
+            <button onclick="checkAnswer(4, 'c', 'c')">C. Both A and B</button>
+
+            <p class="answer-feedback"></p>
+        </div>
+
+        <div class="question" data-question="5">
+            <span class="question-number">QUESTION 05</span>
+            <h3>What is a nerve impulse?</h3>
+
+            <button onclick="checkAnswer(5, 'a', 'b')">A. A type of bone</button>
+            <button onclick="checkAnswer(5, 'b', 'b')">B. An electrical signal travelling along a neuron</button>
+            <button onclick="checkAnswer(5, 'c', 'c')">C. A muscle</button>
+
+            <p class="answer-feedback"></p>
+        </div>
+
+        <div id="quizResult" class="quiz-result"></div>
+
+        <button class="primary-btn full-btn" onclick="resetQuiz()">
+            Try again ↻
+        </button>
+
+    </div>
+</section>
+
+</main>
+
+<footer>
+    <div class="brand">✳ SIGNALVERSE.</div>
+    <p>Made with curiosity, creativity and a little bit of science. 💛</p>
+    <span>WHERE SIGNALS COME ALIVE!</span>
+</footer>
+
+<script src="script.js"></script>
+</body>
+</html>
